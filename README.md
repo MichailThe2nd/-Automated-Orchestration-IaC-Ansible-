@@ -44,17 +44,9 @@ Das Playbook führt im isolierten Netzwerk eine berührungslose Offline-Validier
   become: true
 
   tasks:
-    - name: Erstelle Testdatei als Proof-of-Concept für Sudo-Rechte
-      copy:
-        content: "Ansible-Login erfolgreich am {{ ansible_date_time.date }} um {{ ansible_date_time.time }}\n"
-        dest: /tmp/ansible_erfolg.txt
-        mode: '0644'
+    - name: Erstelle Testdatei als Proof-of-Concept für Sudo-Rechte                                                                     copy:                                                                                                                             content: "Ansible-Login erfolgreich am {{ ansible_date_time.date }} um {{ ansible_date_time.time }}\n"                          dest: /tmp/ansible_erfolg.txt                                                                                                   mode: '0644'
 
-    - name: Erzwinge aktiven Zustand der UFW-Firewall
-      systemd:
-        name: ufw
-        state: started
-        enabled: yes
+    - name: Erzwinge aktiven Zustand der UFW-Firewall                                                                                   systemd:                                                                                                                          name: ufw                                                                                                                       state: started                                                                                                                  enabled: yes
 ---
 Execution Result (PLAY RECAP)
 
