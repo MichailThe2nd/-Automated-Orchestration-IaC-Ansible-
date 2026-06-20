@@ -38,16 +38,8 @@ pipelining = True
 
 Das Playbook führt im isolierten Netzwerk eine berührungslose Offline-Validierung durch und erzwingt den gewünschten Sicherheitszustand:
 
----
-- name: Offline System-Check und Konfiguration
-  hosts: webservers
-  become: true
+<img width="1316" height="685" alt="image" src="https://github.com/user-attachments/assets/62208367-3af6-463d-a43f-ba96e243ec7b" />
 
-  tasks:
-    - name: Erstelle Testdatei als Proof-of-Concept für Sudo-Rechte                                                                     copy:                                                                                                                             content: "Ansible-Login erfolgreich am {{ ansible_date_time.date }} um {{ ansible_date_time.time }}\n"                          dest: /tmp/ansible_erfolg.txt                                                                                                   mode: '0644'
-
-    - name: Erzwinge aktiven Zustand der UFW-Firewall                                                                                   systemd:                                                                                                                          name: ufw                                                                                                                       state: started                                                                                                                  enabled: yes
----
 Execution Result (PLAY RECAP)
 
 Der fehlerfreie Durchlauf beweist die perfekte Funktion der passwortlosen Privilege Escalation trotz restriktiver Server-Härtung:
